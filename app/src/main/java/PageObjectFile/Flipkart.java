@@ -13,11 +13,9 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
-import static org.testng.AssertJUnit.assertTrue;
-
 public class Flipkart extends Abstract_Method {
 
-    private WebDriver driver;
+    private final WebDriver driver;
 
     //Page Elements using PageFactory
     @FindBy(xpath = "//input[@name='q']")
@@ -41,6 +39,7 @@ public class Flipkart extends Abstract_Method {
     // Constructor
     public Flipkart(WebDriver driver) {
         super(driver);
+        this.driver = driver;
         PageFactory.initElements(driver, this);
     }
 
@@ -106,12 +105,16 @@ public class Flipkart extends Abstract_Method {
         String SearchText = CheckResult.getText();
 
         //Hard assertion
-        assertTrue("Typed Coffee Mug is not into search box", SearchText.contains("Coffee Mug"));
+        if (!SearchText.contains("Coffee Mug")) {
+            throw new AssertionError("Typed Coffee Mug is not into search box");
+        }
         FourStart.click();
         String URL = driver.getCurrentUrl();
 
         //Hard assertion
-        assertTrue("above 4start product is not display", URL.contains("above"));
+        if (!URL.contains("above")) {
+            throw new AssertionError("above 4start product is not display");
+        }
         Thread.sleep(5000);
 
         List<WebElement> Review = driver.findElements(By.xpath("//div[contains(@class, 'slAVV')]//span[contains(@class,'Wphh')]"));

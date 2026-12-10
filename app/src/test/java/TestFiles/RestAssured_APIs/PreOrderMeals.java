@@ -3,8 +3,6 @@ import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import groovy.transform.builder.InitializerStrategy.SET;
-
 import static io.restassured.RestAssured.given;
 
 import java.util.Map;
@@ -33,10 +31,10 @@ public class PreOrderMeals {
                 @Test(dataProvider = "userData")
                 public void userCreateTest(Map<String, String> data) {
 
-                String TC_ID          = data.get("TC_ID");
+                String TC_ID          = data.get("tcid");
                 String action        = data.get("action");
-                String Scenario      = data.get("Scenario");
-                String ExpectedResult      = data.get("ExpectedResult");
+                String Scenario      = data.get("scenario");
+                String ExpectedResult = data.get("expectedresult");
 
                 String actionValue = action;
 
@@ -58,19 +56,12 @@ public class PreOrderMeals {
                 if (data.containsKey("quantity"))
                 actionValue += ";quantity=" + data.get("quantity");
 
-                String SET = "Test Cases SET";
-                String GET = "Test Cases GET";
-                String DELETE = "Test Cases DELETE";
-
         Response response = given()
                 .spec(requestSpec)
                 .urlEncodingEnabled(false)
                 .queryParam("action", actionValue)
                 .when()
-                .request(GET.contains("GET") ? "GET" :
-                SET.contains("SET") ? "POST" :
-                DELETE.contains("DELETE") ? "DELETE" :
-                "GET");
+                .request(resolveHttpMethod(action));
 
 
         String ResponseMessage = response.getBody().asString();
@@ -78,7 +69,20 @@ public class PreOrderMeals {
         System.out.println("Actual Message : " + ResponseMessage);
         System.out.println("API : " + Scenario + " : " +baseUri + basePath + "?action=" + actionValue);
 
+        Assert.assertTrue(response.getStatusCode() >= 200 && response.getStatusCode() < 300,
+                "HTTP request failed for " + TC_ID + " with status " + response.getStatusCode());
         Assert.assertEquals(ResponseMessage, ExpectedResult, "Response mismatch for " + TC_ID);
+    }
+
+    private static String resolveHttpMethod(String action) {
+        if (action == null) {
+            return "GET";
+        }
+        return switch (action.trim().toLowerCase()) {
+            case "set" -> "POST";
+            case "delete" -> "DELETE";
+            default -> "GET";
+        };
     }
 
 }

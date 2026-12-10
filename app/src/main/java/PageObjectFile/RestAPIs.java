@@ -19,17 +19,14 @@ public class RestAPIs {
                       - JSON/XML schemas, data templates
      src/test/java: Contains all test-related code like:
                  - TestNG test classes
-                 - Cucumber step definitions
-                 - Test runners (TestNG + Cucumber glue code)
                  - Hooks (Before/After test setup and teardown)
      src/test/resources: Stores test-related resource files such as
-                 - Cucumber `.feature` files for BDD
                  - Test-specific data sets
                  - Mock response files, test payloads
 
 What Is Rest-Api:
 What Is JSON:
-RestAPI: Is an API/library through which we can automate RestAPI and Rest-assured by default support gherkin language.
+RestAPI: Is an API/library through which we can automate APIs using Rest-Assured.
 
     List of HTTPS methods in APIs:
         - GET (Read):	Retrieve data from the server (read-only).
@@ -37,11 +34,6 @@ RestAPI: Is an API/library through which we can automate RestAPI and Rest-assure
         - PUT (Update - Full update of a resource):	Update an existing resource completely.
         - PATCH (Update - Partial update of a resource):	Update part of an existing resource (partial update).
         - DELETE (Delete):	Remove a resource from the server.
-
-    Gherkin main methods:
-        1) Given() Pre-Require: end-pont URL, req body, req headers, content type, set cookies, add auth, add/query param.
-        2) When() Step-Action: get, post, put, delete
-        3) Then() Expected-Result/Assertion: validate status code, extract response, extract header, response body, cookies.
 
     Important definition In Rest-Assured:
         - Base URL: Root address of the API server used to send requests. (https://reqres.in)
@@ -104,7 +96,7 @@ All APIs StatusCode:
 
     public void CreateUser() {
 
-        HashMap data = new HashMap();
+        HashMap<String, String> data = new HashMap<>();
         data.put("name", "pavan");
         data.put("job", "trainer");
         data.put("x-api-key", "reqres-free-v1");
@@ -115,7 +107,7 @@ All APIs StatusCode:
     }
 
     public void UpdateUser() {
-        HashMap data = new HashMap();
+        HashMap<String, String> data = new HashMap<>();
         data.put("name", "john");
         data.put("job", "teacher");
         data.put("x-api-key", "reqres-free-v1");

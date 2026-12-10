@@ -12,8 +12,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class Qkart {
 
-    private WebDriver driver;
-    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    private final WebDriver driver;
+    private final WebDriverWait wait;
 
     //Page Elements using PageFactory
     @FindBy(xpath = "//button[text()='Login']")
@@ -61,6 +61,7 @@ public class Qkart {
     // Constructor
     public Qkart(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         PageFactory.initElements(driver, this);
     }
 
@@ -77,7 +78,7 @@ public class Qkart {
             System.out.println("Login button is not disaplay");
         }
 
-        if (loginURL.contains("login")) {
+        if (loginURL != null && loginURL.contains("login")) {
             System.out.println("System is navigate to login page successfully : PASS");
             Login_UserName.sendKeys("AkshayZankat@gmail.com");
             Login_Password.sendKeys("Akshay@123");

@@ -13,7 +13,7 @@ import java.time.format.DateTimeFormatter;
 
 public class GoogleForm extends Abstract_Method {
 
-    private WebDriver driver;
+    private final WebDriver driver;
 
     //Page Elements using PageFactory
     @FindBy(xpath = "//textarea[@aria-label='Your answer']")
@@ -49,6 +49,7 @@ public class GoogleForm extends Abstract_Method {
     // Constructor
     public GoogleForm(WebDriver driver) {
         super(driver);
+        this.driver = driver;
         PageFactory.initElements(driver, this);
     }
 

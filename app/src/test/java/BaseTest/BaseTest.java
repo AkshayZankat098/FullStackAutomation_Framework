@@ -18,7 +18,7 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class BaseTest {
 
-    public static WebDriver driver;
+    public WebDriver driver;
 
     // ✅ Create Object of PageObject Classes
     protected Qkart Qkart;
@@ -69,6 +69,8 @@ public class BaseTest {
     
     @AfterSuite(alwaysRun = true)
     public void CloseBrowser() {
-        driver.quit();
+        if (driver != null) {
+            driver.quit();
+        }
     }
 }

@@ -8,7 +8,7 @@ import java.util.List;
 
 public class YouTube {
 
-    static WebDriver driver;
+    private final WebDriver driver;
 
     //Page Elements using PageFactory
     @FindBy(xpath = "//input[@name='q']")
@@ -20,7 +20,7 @@ public class YouTube {
         PageFactory.initElements(driver, this);
     }
 
-    public static void SelectOption(String optionselect) {
+    public void SelectOption(String optionselect) {
         WebElement Option = driver.findElement(By.xpath("//a[@title='" + optionselect + "']"));
         Option.click();
     }
