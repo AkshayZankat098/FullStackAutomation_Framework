@@ -10,9 +10,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LeetCode {
-
-    private WebDriver driver;
+public class LeetCode extends Abstract_Method {
 
 
     //Page Elements using PageFactory
@@ -24,7 +22,7 @@ public class LeetCode {
 
     // Constructor
     public LeetCode(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
         PageFactory.initElements(driver, this);
     }
 

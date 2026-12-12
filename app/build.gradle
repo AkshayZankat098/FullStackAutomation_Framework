@@ -15,52 +15,28 @@ dependencies {
     implementation 'org.seleniumhq.selenium:selenium-java:4.54.0'
     testImplementation 'io.github.bonigarcia:webdrivermanager:6.4.1'
 
-    // Logging: Log4j2 + SLF4J (No Logback)
-    testImplementation 'org.apache.logging.log4j:log4j-api:2.25.6'
-    testImplementation 'org.apache.logging.log4j:log4j-core:2.25.6'
-    testImplementation 'org.apache.logging.log4j:log4j-slf4j2-impl:2.25.6'
-    testImplementation 'org.slf4j:jcl-over-slf4j:2.0.17'
-
     // REST Assured API Testing
     implementation 'io.rest-assured:rest-assured:7.0.0'
     implementation 'io.rest-assured:json-path-gpath:7.0.0'
-    testImplementation 'io.rest-assured:xml-path-gpath:7.0.0'
-    testImplementation 'io.rest-assured:json-schema-validator:7.0.0'
-
-    // JSON Parsing
-    testImplementation 'com.jayway.jsonpath:json-path:2.9.0'
-    testImplementation 'com.google.code.gson:gson:2.13.1'
-
-    // Additional JSON Schema Validation (keep if required)
-    testImplementation 'com.github.java-json-tools:json-schema-validator:2.2.14'
-
-    // OAuth
-    testRuntimeOnly 'com.github.scribejava:scribejava-apis:8.3.3'
 
     // Hamcrest
     implementation 'org.hamcrest:hamcrest:2.2'
-
-    // Excel
-    testImplementation 'org.apache.poi:poi-ooxml:6.0.0'
-
-    // Application dependency
-    implementation libs.guava
 }
 
 // Java 25
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
+        languageVersion = JavaLanguageVersion.of(22)
     }
 }
 
 // TestNG configuration
 test {
-    useTestNG {
-        suites 'src/test/resources/testng.xml'
+    useTestNG {                         /*Tells Gradle to use TestNG as the testing framework.*/
+        suites 'src/test/resources/testng.xml'  /*Specifies the TestNG XML file that controls which test classes, groups and methods execute.*/
     }
 
-    testLogging {
+    testLogging {  /*Configures test execution logs.*/
         events "passed", "failed", "skipped", "standardOut", "standardError"
         showStandardStreams = true
     }

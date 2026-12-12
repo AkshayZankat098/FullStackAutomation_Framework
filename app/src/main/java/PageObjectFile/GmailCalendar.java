@@ -7,9 +7,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
-public class GmailCalendar {
-
-    private WebDriver driver;
+public class GmailCalendar extends Abstract_Method {
 
     //Page Elements using PageFactory
     @FindBy(xpath = "(//span[text()='Sign in '])[1]")
@@ -28,7 +26,7 @@ public class GmailCalendar {
 
     // Constructor
     public GmailCalendar(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
         PageFactory.initElements(driver, this);
     }
 
@@ -48,7 +46,6 @@ public class GmailCalendar {
         EnterEmail.sendKeys("motivation.nilkanth");
         NextButton.click();
         EnterPassword.sendKeys("Test@123");
-
 
     }
 

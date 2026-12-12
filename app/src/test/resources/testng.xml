@@ -3,7 +3,7 @@
 <suite name="QkartAutomationSuite">
     <test name="LoginTests">
         <classes>
-            <class name="TestFiles.RestAssured_APIs.PreOrderMeals">
+            <class name="TestFiles\Flipkart\FlipkartTest.java">
             </class>
         </classes>
     </test>

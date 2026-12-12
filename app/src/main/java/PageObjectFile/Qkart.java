@@ -10,9 +10,8 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class Qkart {
+public class Qkart extends Abstract_Method {
 
-    private final WebDriver driver;
     private final WebDriverWait wait;
 
     //Page Elements using PageFactory
@@ -60,7 +59,7 @@ public class Qkart {
 
     // Constructor
     public Qkart(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         PageFactory.initElements(driver, this);
     }

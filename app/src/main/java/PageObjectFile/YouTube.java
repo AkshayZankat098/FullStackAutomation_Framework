@@ -6,9 +6,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import java.util.List;
 
-public class YouTube {
-
-    private final WebDriver driver;
+public class YouTube extends Abstract_Method {
 
     //Page Elements using PageFactory
     @FindBy(xpath = "//input[@name='q']")
@@ -16,7 +14,7 @@ public class YouTube {
 
     // Constructor
     public YouTube(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
         PageFactory.initElements(driver, this);
     }
 

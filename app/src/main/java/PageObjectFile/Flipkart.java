@@ -15,8 +15,6 @@ import org.openqa.selenium.support.PageFactory;
 
 public class Flipkart extends Abstract_Method {
 
-    private final WebDriver driver;
-
     //Page Elements using PageFactory
     @FindBy(xpath = "//input[@name='q']")
     private WebElement search;
@@ -39,7 +37,6 @@ public class Flipkart extends Abstract_Method {
     // Constructor
     public Flipkart(WebDriver driver) {
         super(driver);
-        this.driver = driver;
         PageFactory.initElements(driver, this);
     }
 
@@ -93,7 +90,7 @@ public class Flipkart extends Abstract_Method {
 
     }
 
-    public void TestCase03(String ProductName) throws InterruptedException {
+    public void TestCase03 (String ProductName) throws InterruptedException {
         search.click();
         Actions actions = new Actions(driver);
         actions.moveToElement(search).click().keyDown(Keys.CONTROL).sendKeys("a").keyUp(Keys.CONTROL).sendKeys(Keys.BACK_SPACE).perform();

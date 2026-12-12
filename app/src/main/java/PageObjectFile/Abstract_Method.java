@@ -8,7 +8,7 @@ import java.time.Duration;
 
 public class Abstract_Method {
 
-    private WebDriver driver;
+    protected final WebDriver driver;
 
     public Abstract_Method(WebDriver driver) {
         this.driver = driver;
