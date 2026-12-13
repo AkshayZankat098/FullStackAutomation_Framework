@@ -1,0 +1,16 @@
+package PageObjectFile;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.PageFactory;
+
+public class Practice extends Abstract_Method {
+
+    // Constructor
+    public Practice(WebDriver driver) {
+        super(driver);
+        PageFactory.initElements(driver, this);
+    }
+
+    
+
+}

@@ -1,0 +1,10 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="SDET_Automation">
+    <test name="Flipkart_Running">
+        <classes>
+            <class name="TestFiles.Flipkart.FlipkartTest">
+            </class>
+        </classes>
+    </test>
+</suite>
