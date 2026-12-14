@@ -1,23 +1,30 @@
 package TestFiles.Practice;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Set;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.WindowType;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 
-import groovyjarjarantlr4.v4.parse.ANTLRParser.wildcard_return;
+
 
 public class Practice {
 
+    WebDriver driver = new ChromeDriver();
     public static void main(String[] args) {
 
-    WebDriver driver = new ChromeDriver();
+    Practice PC = new Practice();
+
+    PC.dropdown();
+
+    }
+    
+
+    public void test () {
 
     try {
 
@@ -48,16 +55,29 @@ public class Practice {
     driver2.switchTo().window(tab4);
     driver2.get("https://www.amazon.com");
 
-   driver.findElement(By.xpath(tab4)).click();     
-    
+   driver.findElement(By.xpath(tab4)).click();  
     
     }
     
     finally {
-
         driver.quit();
-
+    }
     }
 
+    public void dropdown (){
+
+        driver.get("http://192.168.27.132/COSEC/Login/Login");
+         
+        WebElement drop = driver.findElement(By.xpath("//select[@id='cboLang']"));
+        Select SL = new Select(drop);
+        SL.selectByVisibleText("English");
+
+       WebDriverWait WL = new WebDriverWait(driver, Duration.ofsecond(30));
+
+       
+    }
+
+
+            
 }
-}
+
