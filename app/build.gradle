@@ -34,12 +34,11 @@ java {
 
 // TestNG configuration
 test {
-    useTestNG {                         /*Tells Gradle to use TestNG as the testing framework.*/
+    useTestNG {                                 /*Tells Gradle to use TestNG as the testing framework.*/
         suites 'src/test/resources/testng.xml'  /*Specifies the TestNG XML file that controls which test classes, groups and methods execute.*/
     }
 
-    testLogging {  /*Configures test execution logs.*/
-        events "passed", "failed", "skipped", "standardOut", "standardError"
-        showStandardStreams = true
+    testLogging { /*Configures test execution logs.*/
+        events "passed", "failed", "skipped"
     }
 }
