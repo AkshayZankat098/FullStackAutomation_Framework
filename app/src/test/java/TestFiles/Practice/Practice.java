@@ -72,7 +72,7 @@ public class Practice {
         Select SL = new Select(drop);
         SL.selectByVisibleText("English");
 
-       WebDriverWait WL = new WebDriverWait(driver, Duration.ofsecond(30));
+       WebDriverWait WL = new WebDriverWait(driver, Duration.ofSeconds(30));
 
        
     }

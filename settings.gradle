@@ -10,6 +10,6 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
-rootProject.name = 'Qkart_Automation'
+rootProject.name = 'Java + Selenium Automation'
 
 include('app')
